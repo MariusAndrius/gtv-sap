@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAP · GTV Group</title>
 <meta name="robots" content="noindex"><meta name="x" content="Shared project dashboard for an Executive MBA Strategic Assessment Paper team. Team members tick checklist items, assign owners, track deliverables, interviews, tasks and milestones up to the final defense, and record traffic-light assessments. Blue header band with a project timeline strip, progress bars and collapsible checklists, like a project tracker or PMO board.">
+<script>try{const t=localStorage.getItem("sap-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mut:light-dark(#5b6170,#9aa1b0);--line:light-dark(#e2e5ea,#262b34);--card:light-dark(#f4f6f9,#161a21);--pr:light-dark(#0b4f8a,#6aa8ea);--band:light-dark(#0b4f8a,#0a2a49);--car:light-dark(#c1121f,#ff5d66);--ok:light-dark(#1a7f37,#4cc26f);--warn:light-dark(#b58300,#e5b53a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -26,6 +27,10 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--pr);flex:none;mar
 .band{background:var(--band);color:#fff;padding:24px 0 0;position:sticky;top:0;z-index:5}
 .band h1{font-size:clamp(32px,5.5vw,48px);line-height:1.05;margin:4px 0 6px;letter-spacing:-.01em}
 .band .ey{font-size:13px;color:#cfe0f3}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.thm{display:inline-flex;background:rgba(255,255,255,.14);border-radius:99px;padding:3px}
+.thm button{min-height:36px;padding:4px 14px;border:0;border-radius:99px;background:none;color:#fff;font-size:14px}
+.thm button[aria-pressed=true]{background:#fff;color:#0b4f8a;font-weight:600}
 #sync{font-size:13px;color:#cfe0f3}
 .tabs{display:flex;gap:4px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
 .tabs a{flex:none;color:#fff;text-decoration:none;padding:11px 16px;font-size:15px;border-radius:8px 8px 0 0;background:rgba(255,255,255,.12)}
@@ -41,7 +46,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--pr);flex:none;mar
 @media(max-width:600px){.pr{grid-template-columns:minmax(0,1fr) 50px}.pr .bar{grid-column:1/-1;grid-row:2}}
 </style>
 <header class="band"><div class="w">
-  <span class="ey">ISM Executive MBA · EMBA'10 · Team 2</span>
+  <div class="top"><span class="ey">ISM Executive MBA · EMBA'10 · Team 2</span><div class="thm" role="group" aria-label="Theme"><button type="button" data-th="">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div></div>
   <h1>GTV Group SAP</h1>
   <div id="sync">Connecting to shared data…</div>
   <nav class="tabs" aria-label="Sheets"><a href="#overview">Overview</a><a href="#timeline">Timeline</a><a href="#deliverables">Deliverables</a><a href="#workstreams">Workstreams</a><a href="#datasheet">Datasheet</a><a href="#requirements">Requirements</a><a href="#tasks">Tasks</a><a href="#strategy">Strategy</a><a href="#team">Team</a></nav>
@@ -502,6 +507,11 @@ function renderDS(){
   let g0='';$('dsl').innerHTML=DS.sheets.map(s=>{const head=s.g!==g0?`<h3 class="dsg">${esc(s.g)}</h3>`:'';g0=s.g;
     const mid=s.t?`<div class="bar"><i style="width:${pct(s.d,s.t)}%"></i></div><b>${pct(s.d,s.t)} %</b>`:`<span class="tag">${s.n?'In progress':'Not started'}</span><b>${s.n} ${s.n===1?'entry':'entries'}</b>`;
     return head+`<div class="dr"><span>${esc(s.s)}</span>${mid}${s.info?`<small>${esc(s.info)}</small>`:''}${s.iss.map(i=>`<small class="iss">${esc(i)}</small>`).join('')}</div>`}).join('')}
+function theme(t){const R=document.documentElement;if(t)R.dataset.theme=t;else delete R.dataset.theme;
+  try{t?localStorage.setItem('sap-theme',t):localStorage.removeItem('sap-theme')}catch(e){}
+  document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===(t||''))));draw()}
+document.querySelectorAll('[data-th]').forEach(b=>b.addEventListener('click',()=>theme(b.dataset.th)));
+theme(document.documentElement.dataset.theme||'');
 calc();renderTasks();renderIv();renderDS();
 const VIEWS=[...document.querySelectorAll('.view')].map(s=>s.dataset.v);
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';
