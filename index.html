@@ -213,12 +213,11 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:13px;border-top:1px solid 
 #gate h2{font-size:26px}#ge{color:var(--car);font-size:14px;min-height:1.2em;margin:0}
 </style>
 <div id="gate" hidden><form id="gf"><h2>GTV Group SAP</h2><label for="gp">Team password</label><input type="password" id="gp" autocomplete="current-password" required><button>Open dashboard</button><p id="ge"></p></form></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
 /* ===== SETUP: paste your Supabase values here ===== */
-const SB_URL='https://qjdfavsjsrapvavdgong.supabase.co';
-const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFqZGZhdnNqc3JhcHZhdmRnb25nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNTM0MjIsImV4cCI6MjExMjcyOTQyMn0.9J5vDTDp4SRN-sbx7wu5pbEWcmJn52so7DxbCXl2x54';
+const SB_URL='PASTE_PROJECT_URL';
+const SB_KEY='PASTE_ANON_PUBLIC_KEY';
 /* ================================================== */
 const MS=[
 ['m1','2026-12-16','16:30–17:15','c','Consultation 1. Read the Guidelines and bring at least five questions.'],
@@ -508,31 +507,40 @@ document.addEventListener('change',e=>{const el=e.target;if(!el.dataset.nf||!db)
 
 /* connect: Supabase backend */
 const sync=$('sync');
+/* tiny REST client for Supabase (no library) */
+function client(pass){const base=SB_URL.trim().replace(/\/+$/,'').replace(/\/rest\/v1$/,'')+'/rest/v1/items',key=SB_KEY.trim();
+  const hd={apikey:key,'x-team-key':pass,'Content-Type':'application/json'};if(key.startsWith('eyJ'))hd.Authorization='Bearer '+key;
+  async function req(qs,opt={}){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);
+    try{const res=await fetch(base+qs,{...opt,headers:{...hd,...(opt.headers||{})},signal:ac.signal});const txt=await res.text();
+      if(!res.ok){let m=txt;try{m=JSON.parse(txt).message||txt}catch(e){}throw new Error(res.status+': '+m)}return txt?JSON.parse(txt):null}
+    catch(e){throw e.name==='AbortError'?new Error('timeout: no answer from Supabase in 12 s'):e}finally{clearTimeout(t)}}
+  return{list:coll=>req('?select=id,data&coll=eq.'+encodeURIComponent(coll)),
+    has:id=>req('?select=id&id=eq.'+encodeURIComponent(id)).then(r=>r.length>0),
+    put:(id,coll,data)=>req('',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id,coll,data,updated_at:new Date().toISOString()})}),
+    del:id=>req('?id=eq.'+encodeURIComponent(id),{method:'DELETE'})}}
 function mkdb(c){const subs={};
-  async function pull(coll){const s=subs[coll];const q=await c.from('items').select('id,data').eq('coll',coll);
-    if(q.error){s.err&&s.err(q.error);return}const sig=JSON.stringify(q.data);if(sig===s.sig)return;s.sig=sig;
-    s.cb({docs:q.data.map(x=>({id:x.id.slice(coll.length+1),data:()=>x.data}))})}
+  async function pull(coll){const s=subs[coll];let rows;try{rows=await c.list(coll)}catch(e){s.err&&s.err(e);return}
+    const sig=JSON.stringify(rows);if(sig===s.sig)return;s.sig=sig;s.cb({docs:rows.map(x=>({id:x.id.slice(coll.length+1),data:()=>x.data}))})}
   setInterval(()=>{if(!document.hidden)Object.keys(subs).forEach(pull)},8000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)Object.keys(subs).forEach(pull)});
   return{collection:coll=>({onSnapshot(cb,err){subs[coll]={cb,err,sig:''};pull(coll)}}),
-    doc(path){const coll=path.slice(0,path.indexOf('/')),run=async q=>{const x=await q;if(x.error)throw x.error;if(subs[coll])pull(coll)};
-      return{set:d=>run(c.from('items').upsert({id:path,coll,data:d,updated_at:new Date().toISOString()})),delete:()=>run(c.from('items').delete().eq('id',path))}}}}
-async function tryPass(p){const c=supabase.createClient(SB_URL,SB_KEY,{global:{headers:{'x-team-key':p}},auth:{persistSession:false}});
-  const q=await c.from('items').select('id').eq('id','meta/ok');if(q.error)throw q.error;return q.data.length?c:null}
+    doc(path){const coll=path.slice(0,path.indexOf('/')),after=()=>{if(subs[coll])pull(coll)};
+      return{set:d=>c.put(path,coll,d).then(after),delete:()=>c.del(path).then(after)}}}}
+async function tryPass(p){const c=client(p);return (await c.has('meta/ok'))?c:null}
 function start(c){db=mkdb(c);$('gate').hidden=true;
   const up=()=>{if(!ready){ready=true;lock(false);sync.textContent='Live: changes save for the whole team (refreshes every few seconds).'}};
-  const err=()=>{sync.textContent="Couldn't reach shared data. Changes won't save right now."};
+  const err=e=>{sync.textContent="Couldn't reach shared data ("+(e&&e.message||'error')+"). Changes won't save right now."};
   db.collection('state').onSnapshot(s=>{s.docs.forEach(d=>{S[d.id]=d.data()});up();patch()},err);
   db.collection('tasks').onSnapshot(s=>{TK=s.docs.map(d=>({id:d.id,...d.data()}));renderTasks()},err);
   db.collection('notes').onSnapshot(s=>{NT={};s.docs.forEach(d=>{NT[d.id]={id:d.id,...d.data()}});renderNotes()},err);
   db.collection('interviews').onSnapshot(s=>{IV=s.docs.map(d=>({id:d.id,...d.data()}));renderIv()},err)}
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 $('gf').addEventListener('submit',async e=>{e.preventDefault();const p=$('gp').value;$('ge').textContent='Checking…';
-  try{const c=await tryPass(p);if(!c){$('ge').textContent='Wrong team password.';return}ls.set('sap-pass',p);start(c)}catch(x){$('ge').textContent="Couldn't connect. Check your internet connection."}});
+  try{const c=await tryPass(p);if(!c){$('ge').textContent='Wrong team password.';return}ls.set('sap-pass',p);start(c)}catch(x){$('ge').textContent="Couldn't connect: "+x.message}});
 $('lo').addEventListener('click',()=>{ls.set('sap-pass',null);location.reload()});
-if(typeof supabase==='undefined'||SB_URL.startsWith('PASTE')){sync.textContent='Not configured: add the Supabase URL and key at the top of the page script.';$('gate').hidden=true}
+if(SB_URL.startsWith('PASTE')){sync.textContent='Not configured: add the Supabase URL and key at the top of the page script.';$('gate').hidden=true}
 else{const p=ls.get('sap-pass');sync.textContent='Enter the team password to load shared data.';
-  if(p)tryPass(p).then(c=>c?start(c):($('gate').hidden=false)).catch(()=>{$('gate').hidden=false;$('ge').textContent="Couldn't connect."});else $('gate').hidden=false}
+  if(p)tryPass(p).then(c=>c?start(c):($('gate').hidden=false)).catch(x=>{$('gate').hidden=false;$('ge').textContent="Couldn't connect: "+x.message});else $('gate').hidden=false}
 }
 </script>
 </body>
