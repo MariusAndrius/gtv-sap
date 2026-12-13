@@ -44,7 +44,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--pr);flex:none;mar
   <span class="ey">ISM Executive MBA · EMBA'10 · Team 2</span>
   <h1>GTV Group SAP</h1>
   <div id="sync">Connecting to shared data…</div>
-  <nav class="tabs" aria-label="Sheets"><a href="#overview">Overview</a><a href="#timeline">Timeline</a><a href="#deliverables">Deliverables</a><a href="#workstreams">Workstreams</a><a href="#requirements">Requirements</a><a href="#tasks">Tasks</a><a href="#strategy">Strategy</a><a href="#team">Team</a></nav>
+  <nav class="tabs" aria-label="Sheets"><a href="#overview">Overview</a><a href="#timeline">Timeline</a><a href="#deliverables">Deliverables</a><a href="#workstreams">Workstreams</a><a href="#datasheet">Datasheet</a><a href="#requirements">Requirements</a><a href="#tasks">Tasks</a><a href="#strategy">Strategy</a><a href="#team">Team</a></nav>
 </div></header>
 
 <section class="view" data-v="overview"><div class="w">
@@ -56,6 +56,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--pr);flex:none;mar
     <div><b id="k2">–</b><span id="k2s">next deadline</span></div>
     <div><b id="k3">–</b><span id="k3s">next consultation</span></div>
     <div><b id="k4">0</b><span>overdue deliverables and tasks</span></div>
+    <div><b id="k6">–</b><span id="k6s">Datasheet structured fields filled</span></div>
   </div>
   <div class="pg"><h3>Progress by workstream</h3><div id="pgl"></div></div>
 </div></section>
@@ -116,6 +117,22 @@ details.g summary h3{font-size:18px}details.g summary h3::before{content:"▸ ";
   <h2>Workstreams</h2>
   <p class="sub">Every item from SAP Checklists 1 and 2 and the AI simulation checklist. Per the checklist rule, tick an item only when the team can show supporting evidence.</p>
   <div id="gl"></div>
+</div></section>
+
+<style>
+.dsm{background:var(--card);border-radius:8px;padding:14px 18px;margin-bottom:18px;display:flex;gap:10px 28px;flex-wrap:wrap;align-items:baseline}
+.dsm b{font-size:30px;line-height:1.1}.dsm span{color:var(--mut);font-size:14px}
+.dsg{font-size:18px;margin:22px 0 4px}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 90px;gap:4px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.dr b{text-align:end;font-size:14px}.dr small{grid-column:1/-1;font-size:13px;color:var(--mut)}.dr small.iss{color:var(--car)}
+.dr .tag{justify-self:start}
+@media(max-width:600px){.dr{grid-template-columns:minmax(0,1fr) 80px}.dr>div,.dr .tag{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="view" data-v="datasheet"><div class="w">
+  <h2>Datasheet</h2>
+  <p class="sub">How far the team's SAP Datasheet is filled in, read from the Excel file. Structured sheets show the share of required cells filled. Free-form sheets show how many entries were added to the template. The figures update only when the Datasheet is read again, not live.</p>
+  <div class="dsm" id="dsm"></div>
+  <div id="dsl"></div>
 </div></section>
 
 <style>
@@ -210,7 +227,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:13px;border-top:1px solid 
 <style>
 #gate{position:fixed;inset:0;z-index:20;background:var(--band);display:grid;place-items:center;padding:20px}
 #gate form{background:var(--bg);border-radius:10px;padding:28px;max-width:380px;width:100%;display:grid;gap:12px}
-#gate[hidden]{display:none}#gate h2{font-size:26px}{font-size:26px}#ge{color:var(--car);font-size:14px;min-height:1.2em;margin:0}
+#gate[hidden]{display:none}#gate h2{font-size:26px}#ge{color:var(--car);font-size:14px;min-height:1.2em;margin:0}
 </style>
 <div id="gate" hidden><form id="gf"><h2>GTV Group SAP</h2><label for="gp">Team password</label><input type="password" id="gp" autocomplete="current-password" required><button>Open dashboard</button><p id="ge"></p></form></div>
 <script>
@@ -219,6 +236,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:13px;border-top:1px solid 
 const SB_URL='https://qjdfavsjsrapvavdgong.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFqZGZhdnNqc3JhcHZhdmRnb25nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNTM0MjIsImV4cCI6MjExMjcyOTQyMn0.9J5vDTDp4SRN-sbx7wu5pbEWcmJn52so7DxbCXl2x54';
 /* ================================================== */
+const DS=/*DS*/{"file": "Data_Sheet_SAP_EMBA10_Team2_GTV.xlsx", "saved": "2026-12-13 08:02", "read": "2026-12-13 12:56", "sheets": [{"s": "PESTEL", "g": "External", "d": 0, "t": 82, "n": null, "iss": [], "info": ""}, {"s": "Five Forces", "g": "External", "d": 0, "t": 33, "n": null, "iss": [], "info": ""}, {"s": "Four Futures", "g": "External", "d": 0, "t": 28, "n": null, "iss": [], "info": ""}, {"s": "Vision, mission, goals", "g": "Internal", "d": null, "t": null, "n": 0, "iss": [], "info": ""}, {"s": "Value proposition / customer", "g": "Internal", "d": null, "t": null, "n": 0, "iss": ["Illustrative template scores (G16:J20) still in place: remove them"], "info": ""}, {"s": "Value creation / delivery", "g": "Internal", "d": null, "t": null, "n": 0, "iss": [], "info": ""}, {"s": "Value capture", "g": "Internal", "d": null, "t": null, "n": 0, "iss": [], "info": ""}, {"s": "Financial health", "g": "Internal", "d": 0, "t": 105, "n": null, "iss": [], "info": ""}, {"s": "Business model assessment", "g": "Internal", "d": 0, "t": 84, "n": null, "iss": [], "info": ""}, {"s": "Digital, data, AI (detail)", "g": "Internal", "d": 0, "t": 84, "n": null, "iss": [], "info": ""}, {"s": "Digital maturity (5 dimensions)", "g": "Internal", "d": 0, "t": 25, "n": null, "iss": [], "info": ""}, {"s": "Interview findings", "g": "Interviews", "d": 0, "t": 5, "n": null, "iss": [], "info": ""}, {"s": "SWOT", "g": "Integration", "d": 0, "t": 84, "n": null, "iss": [], "info": ""}, {"s": "IFE / EFE", "g": "Integration", "d": 0, "t": 64, "n": null, "iss": [], "info": ""}, {"s": "Strategic summary (RAG)", "g": "Integration", "d": 0, "t": 70, "n": null, "iss": [], "info": ""}]}/*/DS*/;
 const MS=[
 ['m1','2026-12-16','16:30–17:15','c','Consultation 1. Read the Guidelines and bring at least five questions.'],
 ['m2','2027-01-04','','s','Submit External Analysis summary (3–4 slides) and Datasheet v1'],
@@ -475,7 +493,16 @@ $('tf').addEventListener('submit',e=>{e.preventDefault();if(!db)return;const tit
 $('ivf').addEventListener('submit',e=>{e.preventDefault();if(!db)return;const role=$('ivr').value.trim();if(!role)return;
   db.doc('interviews/i'+nid()).set({role,cat:$('ivc').value,date:$('ivd').value||'',done:false,created:Date.now()}).then(()=>{$('ivr').value='';$('ivd').value=''}).catch(()=>toast("Couldn't add interview."))});
 
-calc();renderTasks();renderIv();
+function renderDS(){
+  if(!DS){$('dsm').innerHTML='<span>The Datasheet has not been read yet.</span>';$('dsl').innerHTML='';return}
+  const st=DS.sheets.filter(s=>s.t),D=st.reduce((a,s)=>a+s.d,0),T=st.reduce((a,s)=>a+s.t,0),iss=DS.sheets.reduce((a,s)=>a+s.iss.length,0);
+  const dt=s=>{const[d,t]=s.split(' ');return fmt(d)+' '+t};
+  $('k6').textContent=pct(D,T)+' %';$('k6s').textContent=`Datasheet structured fields filled, as of ${fmt(DS.read.split(' ')[0])}`;
+  $('dsm').innerHTML=`<div><b>${pct(D,T)} %</b> <span>structured fields filled (${D} of ${T})</span></div><div><b>${iss}</b> <span>data issues flagged</span></div><span>Read from ${esc(DS.file)}, saved ${esc(dt(DS.saved))}. Read on ${esc(dt(DS.read))}.</span>`;
+  let g0='';$('dsl').innerHTML=DS.sheets.map(s=>{const head=s.g!==g0?`<h3 class="dsg">${esc(s.g)}</h3>`:'';g0=s.g;
+    const mid=s.t?`<div class="bar"><i style="width:${pct(s.d,s.t)}%"></i></div><b>${pct(s.d,s.t)} %</b>`:`<span class="tag">${s.n?'In progress':'Not started'}</span><b>${s.n} ${s.n===1?'entry':'entries'}</b>`;
+    return head+`<div class="dr"><span>${esc(s.s)}</span>${mid}${s.info?`<small>${esc(s.info)}</small>`:''}${s.iss.map(i=>`<small class="iss">${esc(i)}</small>`).join('')}</div>`}).join('')}
+calc();renderTasks();renderIv();renderDS();
 const VIEWS=[...document.querySelectorAll('.view')].map(s=>s.dataset.v);
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
