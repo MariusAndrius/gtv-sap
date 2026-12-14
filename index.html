@@ -38,7 +38,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--pr);flex:none;mar
 @media(max-width:900px){.band{position:static}}
 #strip{width:100%;height:110px;display:block;margin-top:8px}
 .key{font-size:13px;color:var(--mut);display:flex;gap:16px;flex-wrap:wrap}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:22px}
 .kpis div{background:var(--card);padding:16px;border-radius:8px}.kpis b{display:block;font-size:30px;line-height:1.1}.kpis span{font-size:13px;color:var(--mut)}
 .pg{margin-top:26px;display:grid;gap:2px}.pg h3{font-size:18px;margin-bottom:8px}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 56px;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink);text-decoration:none}
@@ -64,6 +64,12 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--pr);flex:none;mar
     <div><b id="k6">–</b><span id="k6s">Datasheet structured fields filled</span></div>
   </div>
   <div class="pg"><h3>Progress by workstream</h3><div id="pgl"></div></div>
+  <div class="pg"><h3>How the SAP is graded</h3>
+    <div class="pr"><span>Final SAP PPT report</span><div class="bar"><i style="width:50%"></i></div><b>50 %</b></div>
+    <div class="pr"><span>Oral presentation of the SAP</span><div class="bar"><i style="width:30%"></i></div><b>30 %</b></div>
+    <div class="pr"><span>Teamwork excellence and discipline<small>Meeting deadlines, showing progress, team contributions</small></span><div class="bar"><i style="width:10%"></i></div><b>10 %</b></div>
+    <div class="pr"><span>Evaluation of the Board's discussion</span><div class="bar"><i style="width:10%"></i></div><b>10 %</b></div>
+  </div>
 </div></section>
 
 <style>
@@ -160,6 +166,7 @@ details.g summary h3{font-size:18px}details.g summary h3::before{content:"▸ ";
       <h3>Interviews</h3>
       <div class="cnt"><div><b id="ivT">0</b><span>done · target 5–10</span></div><div><b id="ivA">0</b><span>top management · ≥2</span></div><div><b id="ivB">0</b><span>middle mgmt / employees · ≥3</span></div></div>
       <div class="ck"><input type="checkbox" id="iva" data-k="req-intv-approved" data-f="done"><label for="iva">Interviewee list agreed with the SAP Advisor</label></div>
+      <div class="ck"><input type="checkbox" id="ivo" data-k="req-intv-org" data-f="done"><label for="ivo">GTV Group agreed to at least 3 stakeholder interviews (Guidelines minimum)</label></div>
       <form class="f" id="ivf" style="margin:12px 0"><input type="text" id="ivr" placeholder="Interviewee role, e.g. Head of Sales" required aria-label="Interviewee role">
         <select id="ivc" aria-label="Category"><option value="top">Top management</option><option value="mid">Middle manager</option><option value="emp">Employee</option><option value="cli">Client</option></select>
         <input type="date" id="ivd" aria-label="Interview date"><button>Add interview</button></form>
@@ -226,7 +233,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:13px;border-top:1px solid 
   <p class="sub">Team 2 members. Load = items, deliverables and open tasks assigned to each person.</p>
   <div class="tm" id="tml"></div>
 </div></section>
-<footer><div class="w">Sources: ISM EMBA10 SAP Key Milestones, SAP Checklists 1 and 2, AI Executive Simulation Instructions, Counselling sessions schedule, Teams of SAP, SAP Datasheet template v3. Dates shown in Vilnius time. <button class="gh" id="lo" type="button" style="min-height:32px;padding:2px 10px;margin-left:8px">Forget team password</button></div></footer>
+<footer><div class="w">Sources: SAP Guidelines 2026–2027, ISM EMBA10 SAP Key Milestones, SAP Checklists 1 and 2, AI Executive Simulation Instructions, Counselling sessions schedule, Teams of SAP, SAP Datasheet template v3. Dates shown in Vilnius time. <button class="gh" id="lo" type="button" style="min-height:32px;padding:2px 10px;margin-left:8px">Forget team password</button></div></footer>
 <div id="toast" role="status"><span id="tm"></span><button id="tu" type="button">Undo</button></div>
 
 <style>
@@ -244,18 +251,20 @@ const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZ
 const DS=/*DS*/{"file": "Data_Sheet_SAP_EMBA10_Team2_GTV.xlsx", "saved": "2026-12-13 08:02", "read": "2026-12-13 12:56", "sheets": [{"s": "PESTEL", "g": "External", "d": 0, "t": 82, "n": null, "iss": [], "info": ""}, {"s": "Five Forces", "g": "External", "d": 0, "t": 33, "n": null, "iss": [], "info": ""}, {"s": "Four Futures", "g": "External", "d": 0, "t": 28, "n": null, "iss": [], "info": ""}, {"s": "Vision, mission, goals", "g": "Internal", "d": null, "t": null, "n": 0, "iss": [], "info": ""}, {"s": "Value proposition / customer", "g": "Internal", "d": null, "t": null, "n": 0, "iss": ["Illustrative template scores (G16:J20) still in place: remove them"], "info": ""}, {"s": "Value creation / delivery", "g": "Internal", "d": null, "t": null, "n": 0, "iss": [], "info": ""}, {"s": "Value capture", "g": "Internal", "d": null, "t": null, "n": 0, "iss": [], "info": ""}, {"s": "Financial health", "g": "Internal", "d": 0, "t": 105, "n": null, "iss": [], "info": ""}, {"s": "Business model assessment", "g": "Internal", "d": 0, "t": 84, "n": null, "iss": [], "info": ""}, {"s": "Digital, data, AI (detail)", "g": "Internal", "d": 0, "t": 84, "n": null, "iss": [], "info": ""}, {"s": "Digital maturity (5 dimensions)", "g": "Internal", "d": 0, "t": 25, "n": null, "iss": [], "info": ""}, {"s": "Interview findings", "g": "Interviews", "d": 0, "t": 5, "n": null, "iss": [], "info": ""}, {"s": "SWOT", "g": "Integration", "d": 0, "t": 84, "n": null, "iss": [], "info": ""}, {"s": "IFE / EFE", "g": "Integration", "d": 0, "t": 64, "n": null, "iss": [], "info": ""}, {"s": "Strategic summary (RAG)", "g": "Integration", "d": 0, "t": 70, "n": null, "iss": [], "info": ""}]}/*/DS*/;
 const MS=[
 ['m1','2026-12-16','16:30–17:15','c','Consultation 1. Read the Guidelines and bring at least five questions.'],
-['m2','2027-01-04','','s','Submit External Analysis summary (3–4 slides) and Datasheet v1'],
+['m2','2027-01-04','until 09:00','s','Submit External Analysis summary (3–4 slides) and Datasheet v1'],
 ['m3','2027-01-05','15:45–16:30','c','Consultation 2. External analysis and initial internal analysis'],
-['m4','2027-02-08','','s','Submit initial Internal Analysis and Datasheet v2'],
+['m3a','2027-01-05','','e','External Analysis approved by the Advisor (gate before internal analysis)'],
+['m4','2027-02-08','until 09:00','s','Submit initial Internal Analysis and Datasheet v2'],
 ['m5','2027-02-09','15:45–16:30','c','Consultation 3. Initial internal analysis'],
-['m6','2027-02-19','','e','Lecture/workshop: interviews, financial analysis, AI agents/personas'],
-['m7','2027-03-08','','s','Submit interview findings, AI simulation summary, financial analysis and Datasheet v3'],
+['m6','2027-02-19','','e','Lecture and teamwork: interview questionnaires, start planning and scheduling interviews, financial performance analysis, AI agents/personas'],
+['m7','2027-03-08','until 09:00','s','Submit interview findings, AI simulation summary, financial analysis and Datasheet v3'],
 ['m8','2027-03-09','15:45–16:30','c','Consultation 4. Interviews, financial analysis and Datasheet v3'],
 ['m9','2027-03-19','','e','Integrate findings, evaluate business model, prepare final report and defense'],
 ['m10','2027-04-06','15:45–16:30','c','Consultation 5. Outstanding report questions'],
-['m11','2027-04-12','','s','Submit complete SAP report'],
+['m11','2027-04-12','until 09:00','s','Submit complete SAP report'],
 ['m12','2027-04-13','15:45–16:30','c','Consultation 6. Initial report feedback and defense preparation'],
 ['m13','2027-04-16','','e','Advisor written comments expected'],
+['m15','2027-04-23','until 09:00','s','Submit The Final PPT Report (detailed) and The Final PPT Presentation (to present)'],
 ['m14','2027-04-23','','d','Final SAP Defense']];
 const TYPE={c:'Consultation',s:'Submission',e:'Milestone',d:'Defense'};
 const DL=[
@@ -264,7 +273,8 @@ const DL=[
 ['ivw','Interview findings','2027-03-08','5–10 interviews, written summary for each, integrated insights.'],
 ['ai','AI simulation summary','2027-03-08','2–3 slides: roles, agreements, trade-offs, validation.'],
 ['fin','Financial analysis + Datasheet v3','2027-03-08','Performance vs health, benchmarks, cash and funding capacity.'],
-['rep','Complete SAP report','2027-04-12','PowerPoint format, APA references, ≥10 external sources.']];
+['rep','Complete SAP report','2027-04-12','PowerPoint format, APA references, ≥10 external sources.'],
+['fpr','Final PPT Report (detailed) + Final PPT Presentation','2027-04-23','The detailed final report and the deck you will present. Defense the same day.']];
 const ST=['Not started','In progress','Ready','Submitted'];
 const G=[
 ['s1','Project organisation and teamwork','',[
@@ -339,6 +349,12 @@ const G=[
 'We have assessed feasibility, organisational capabilities and financial implications.','We have prioritised recommendations and explained the rationale.',
 'We have proposed meaningful implementation actions, responsibilities and timelines.','We have identified appropriate measures of success.',
 "The recommendations follow logically from our analysis and could realistically be considered by the organisation's Board."]],
+['in','Introduction and Executive Summary','2027-04-12',[
+'Introduction: nature of business, products and services.','Introduction: current revenue and profitability.','Introduction: major markets served.',
+'Introduction: number of employees.','Introduction: other relevant basic information.',
+'Executive Summary: what the business of the organisation is.','Executive Summary: main results of the assessment.',
+'Executive Summary: results of the strategy formulation tools used.','Executive Summary: key strategic management issues.',
+'Executive Summary: recommended changes to strategic and financial objectives (if any).','Executive Summary: significant action plans.']],
 ['s8','Final SAP report: structure and quality','2027-04-12',[
 'The final report is prepared in PowerPoint format.','Executive Summary is 1-2 pages.','Introduction is 2-3 pages.','Strategic Assessment is maximum 20 pages.',
 'Recommendations are maximum 5 pages.','Our Executive Summary communicates principal findings, strategic issues and recommendations.',
@@ -380,7 +396,7 @@ const TEN=["Have we evaluated the organisation's strategy or merely described it
 G.forEach(g=>{if(!g[3].length)g[3]=TEN});
 const AI=[['ceo','CEO','Strategy, growth, long-term value'],['cfo','CFO','Profitability, cash, capital, risk'],['chro','CHRO','Talent, culture, change readiness'],['cso','CSO','Positioning, competition, business model'],['cdo','CDO','Digital, data, AI, innovation'],['com','Executive Committee run','Prompt B · moderator'],['crit','Self-critique and verification','Prompt C · supported / unverified / rejected']];
 const NM=[['src','External information sources','min',10,'at least 10, APA'],['pex','Executive Summary pages','rng',[1,2],'1–2 pages'],['pin','Introduction pages','rng',[2,3],'2–3 pages'],['pas','Strategic Assessment pages','max',20,'max 20 pages'],['prc','Recommendations pages','max',5,'max 5 pages'],['pres','Rehearsed defense time, min','max',20,'max 20 minutes']];
-const RAG=[['mis','Mission / purpose'],['vis','Vision'],['goa','Goals and objectives'],['cus','Customers / needs'],['vp','Value proposition'],['vcd','Value creation / delivery'],['dig','Digital, data and AI'],['vc','Value capture'],['fin','Financial health'],['bmc','Business model coherence']];
+const RAG=[['mis','Mission / purpose'],['vis','Vision'],['goa','Goals and objectives'],['cus','Valued customer'],['vp','Value proposition'],['vcd','Value creation and delivery'],['dig','Digital, data and AI'],['vc','Value capture'],['fin','Financial performance and financial health'],['bmc','Strategy and business model']];
 const FF=[['ent','Threat of new entry'],['sup','Supplier power'],['buy','Buyer power'],['sub','Threat of substitutes'],['riv','Competitive rivalry']];
 const MT=[['ds','Digital strategy'],['dc','Digital capabilities'],['da','Data capabilities'],['aa','AI and automation'],['dbm','Digital business model']];
 const TEAM=[['ts','Tautvilas Šlėgus',1],['mm','Martynas Miškinis'],['gg','Greta Galminė'],['ek','Edgaras Kandrotas'],['ma','Marius Andriuškevičius'],['ap','Audrius Petryla']];
@@ -395,6 +411,8 @@ const n0=new Date(),today=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate());
 const dd=s=>Math.round((pd(s)-today)/864e5);
 const fmt=s=>pd(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const fmtw=s=>pd(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const gone=s=>Date.now()>=pd(s).getTime()+9*36e5;
+const relD=s=>{const n=dd(s);return gone(s)?'passed':n===0?'today 09:00':n===1?'tomorrow 09:00':`in ${n} days`};
 const rel=n=>n===0?'today':n===1?'tomorrow':n>0?`in ${n} days`:`${-n} days ago`;
 const sel=(k,f,opts,lab)=>`<select data-k="${k}" data-f="${f}" aria-label="${esc(lab)}">${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
 const own=(k,lab)=>sel(k,'owner',OWN,'Owner'+(lab?' for '+lab:''));
@@ -442,21 +460,21 @@ function calc(){
   let tot=0,done=0;
   G.forEach(g=>{let d=0;g[3].forEach((t,i)=>{const k=`it-${g[0]}-${i+1}`,on=!!S[k]?.done;if(on)d++;$('r-'+k).classList.toggle('on',on)});tot+=g[3].length;done+=d;
     $('gb-'+g[0]).style.width=pct(d,g[3].length)+'%';$('gc-'+g[0]).textContent=`${d}/${g[3].length}`;
-    const late=g[2]&&dd(g[2])<0&&d<g[3].length,gm=$('gm-'+g[0]);gm.classList.toggle('late',!!late);gm.textContent=g[2]?(late?`Overdue since ${fmt(g[2])}`:`Due ${fmt(g[2])} · ${rel(dd(g[2]))}`):'Ongoing'});
+    const late=g[2]&&gone(g[2])&&d<g[3].length,gm=$('gm-'+g[0]);gm.classList.toggle('late',!!late);gm.textContent=g[2]?(late?`Overdue since ${fmt(g[2])}`:`Due ${fmt(g[2])} 09:00 · ${relD(g[2])}`):'Ongoing'});
   $('k1').textContent=pct(done,tot)+' %';
-  $('pgl').innerHTML=G.map(g=>{const d=g[3].filter((t,i)=>S[`it-${g[0]}-${i+1}`]?.done).length,n=g[3].length,late=g[2]&&dd(g[2])<0&&d<n;return `<a class="pr" href="#workstreams" data-g="${g[0]}"><span>${esc(g[1])}<small class="${late?'late':''}">${g[2]?(late?'Overdue since ':'Due ')+fmt(g[2]):'Ongoing'}</small></span><div class="bar"><i style="width:${pct(d,n)}%"></i></div><b>${d}/${n}</b></a>`}).join('');
+  $('pgl').innerHTML=G.map(g=>{const d=g[3].filter((t,i)=>S[`it-${g[0]}-${i+1}`]?.done).length,n=g[3].length,late=g[2]&&gone(g[2])&&d<n;return `<a class="pr" href="#workstreams" data-g="${g[0]}"><span>${esc(g[1])}<small class="${late?'late':''}">${g[2]?(late?'Overdue since ':'Due ')+fmt(g[2]):'Ongoing'}</small></span><div class="bar"><i style="width:${pct(d,n)}%"></i></div><b>${d}/${n}</b></a>`}).join('');
   const def=dd('2027-04-23');$('k5').textContent=Math.max(def,0);
-  const nd=MS.find(m=>m[3]!=='c'&&m[3]!=='e'&&dd(m[1])>=0);if(nd){$('k2').textContent=fmt(nd[1]);$('k2s').textContent=`next deadline, ${rel(dd(nd[1]))}: ${nd[4].replace(/^Submit /,'')}`}
+  const nd=MS.find(m=>(m[3]==='s'&&!gone(m[1]))||(m[3]==='d'&&dd(m[1])>=0));if(nd){const s=nd[3]==='s';$('k2').textContent=fmt(nd[1])+(s?' 09:00':'');$('k2s').textContent=`next deadline, ${s?relD(nd[1]):rel(dd(nd[1]))}: ${nd[4].replace(/^Submit /,'')}`}
   const nc=MS.find(m=>m[3]==='c'&&dd(m[1])>=0);if(nc){$('k3').textContent=fmt(nc[1]);$('k3s').textContent=`next consultation, ${nc[2]}, ${rel(dd(nc[1]))}`}else{$('k3').textContent='–';$('k3s').textContent='no consultations left'}
   let od=0;
-  DL.forEach(d=>{const st=S['dl-'+d[0]]?.status||'Not started',late=dd(d[2])<0&&st!=='Submitted';if(late)od++;const c=$('c-'+d[0]);c.className='dc s-'+st.replace(' ','.')+(late?' late':'');
-    $('dd-'+d[0]).textContent=st==='Submitted'?`Submitted · due ${fmtw(d[2])}`:late?`Overdue · was due ${fmtw(d[2])}`:`Due ${fmtw(d[2])} · ${rel(dd(d[2]))}`;
+  DL.forEach(d=>{const st=S['dl-'+d[0]]?.status||'Not started',late=gone(d[2])&&st!=='Submitted';if(late)od++;const c=$('c-'+d[0]);c.className='dc s-'+st.replace(' ','.')+(late?' late':'');
+    $('dd-'+d[0]).textContent=st==='Submitted'?`Submitted · due ${fmtw(d[2])}`:late?`Overdue · was due ${fmtw(d[2])}`:`Due ${fmtw(d[2])}, 09:00 · ${relD(d[2])}`;
     const L=S['dl-'+d[0]]?.link||'',a=$('ln-'+d[0]);if(/^https:\/\//.test(L)){a.href=L;a.hidden=false}else a.hidden=true});
   {const F=S.proj?.folder||'',a=$('pfa');if(/^https:\/\//.test(F)){a.href=F;a.hidden=false}else a.hidden=true}
   TK.forEach(t=>{if(!t.done&&t.due&&dd(t.due)<0)od++});$('k4').textContent=od;
-  const nxt=MS.find(m=>dd(m[1])>=0)?.[0];
-  MS.forEach(m=>{const on=!!S['ms-'+m[0]]?.done,n=dd(m[1]),el=$('s-'+m[0]),r=$('r-'+m[0]);r.classList.toggle('past',n<0||on);r.classList.toggle('next',m[0]===nxt&&!on);
-    el.className='st '+(on?'done':n<0?'late':n<=7?'soon':'');el.textContent=on?'Done':n<0?'Passed, not ticked':rel(n)});
+  const nxt=MS.find(m=>m[3]==='s'?!gone(m[1]):dd(m[1])>=0)?.[0];
+  MS.forEach(m=>{const on=!!S['ms-'+m[0]]?.done,n=dd(m[1]),el=$('s-'+m[0]),r=$('r-'+m[0]);r.classList.toggle('past',(m[3]==='s'?gone(m[1]):n<0)||on);r.classList.toggle('next',m[0]===nxt&&!on);
+    const ps=m[3]==='s'?gone(m[1]):n<0;el.className='st '+(on?'done':ps?'late':n<=7?'soon':'');el.textContent=on?'Done':ps?'Passed, not ticked':m[3]==='s'?relD(m[1]):rel(n)});
   const dn=IV.filter(i=>i.done);const nT=dn.length,nA=dn.filter(i=>i.cat==='top').length,nB=dn.filter(i=>i.cat==='mid'||i.cat==='emp').length;
   [['ivT',nT,nT>=5&&nT<=10],['ivA',nA,nA>=2],['ivB',nB,nB>=3]].forEach(([id,v,ok])=>{$(id).textContent=v;$(id).className=ok?'pass':''});
   const ai=AI.slice(0,5).filter(a=>S['ai-'+a[0]]?.done).length;$('aiN').textContent=`${ai} / 5`;$('aiN').className=ai===5?'pass':'';
