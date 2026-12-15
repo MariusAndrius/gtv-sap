@@ -96,7 +96,13 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--pr);flex:none;mar
 <style>
 .dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .dc{background:var(--card);border-radius:8px;padding:18px;display:grid;gap:10px;border-top:4px solid var(--line)}
-.dc.s-Submitted{border-top-color:var(--ok)}.dc.late{border-top-color:var(--car)}.dc.s-In.progress,.dc.s-Ready{border-top-color:var(--pr)}
+.dc.s-In.progress{border-top-color:#e0b000}.dc.s-Ready{border-top-color:var(--ok)}.dc.s-Submitted{border-top-color:#4a4f59}.dc.late{border-top-color:var(--car)}
+select[data-st="In progress"]{background:#f5c518;color:#10131a;border-color:#f5c518}
+select[data-st="Ready"]{background:#1a7f37;color:#fff;border-color:#1a7f37}
+select[data-st="Submitted"]{background:#4a4f59;color:#fff;border-color:#4a4f59}
+.lk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.lk input{min-height:36px;font-size:14px;padding:5px 8px}
+.btn.sm{min-height:36px;padding:4px 14px;font-size:14px}.btn.off{background:var(--line);color:var(--mut);pointer-events:none}
 .dc h3{font-size:19px}.dc .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dc label{font-size:13px;color:var(--mut);display:grid;gap:3px}
 .dc a{color:var(--pr);font-size:14px;overflow-wrap:anywhere}
 .pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:8px;padding:16px 18px;margin-bottom:16px;border-left:4px solid var(--pr)}
@@ -142,6 +148,8 @@ details.g summary h3{font-size:18px}details.g summary h3::before{content:"▸ ";
 <section class="view" data-v="datasheet"><div class="w">
   <h2>Datasheet</h2>
   <p class="sub">How far the team's SAP Datasheet is filled in, read from the Excel file. Structured sheets show the share of required cells filled. Free-form sheets show how many entries were added to the template. The figures update only when the Datasheet is read again, not live.</p>
+  <div class="pf"><label for="dsu">Datasheet file<small>Shared link to Data_Sheet_SAP_EMBA10_Team2_GTV.xlsx</small></label>
+    <input type="url" id="dsu" data-k="dsf" data-f="link" placeholder="https://"><a class="btn off" data-lk="dsf|link" target="_blank" rel="noopener" aria-disabled="true">Open</a></div>
   <div class="dsm" id="dsm"></div>
   <div id="dsl"></div>
 </div></section>
@@ -425,8 +433,7 @@ $('msl').innerHTML=MS.map(m=>`<div class="ms" id="r-${m[0]}"><input type="checkb
 
 $('dll').innerHTML=DL.map(d=>`<div class="dc" id="c-${d[0]}"><div><span class="gm" id="dd-${d[0]}">Due ${fmtw(d[2])}</span><h3>${esc(d[1])}</h3><span class="gm">${esc(d[3])}</span></div>
 <div class="row"><label>Status${sel('dl-'+d[0],'status',ST,'Status')}</label><label>Owner${own('dl-'+d[0])}</label></div>
-<label>Link to working file<input type="url" data-k="dl-${d[0]}" data-f="link" placeholder="https://"></label><a id="ln-${d[0]}" target="_blank" rel="noopener" hidden>Open file</a>
-<label>Note<input type="text" data-k="dl-${d[0]}" data-f="note"></label></div>`).join('');
+<label>Link to working file<span class="lk"><input type="url" data-k="dl-${d[0]}" data-f="link" placeholder="https://" aria-label="Link to working file"><a class="btn sm off" data-lk="dl-${d[0]}|link" target="_blank" rel="noopener" aria-disabled="true">Open</a></span></label></div>`).join('');
 
 $('gl').innerHTML=G.map(g=>`<details class="g" id="g-${g[0]}"><summary><div><h3>${esc(g[1])}</h3><span class="gm" id="gm-${g[0]}">${g[2]?'Due '+fmt(g[2]):'Ongoing'}</span></div><div class="bar"><i id="gb-${g[0]}"></i></div><span class="gc" id="gc-${g[0]}">0/${g[3].length}</span></summary>
 <div class="gb">${g[3].map((t,i)=>{const k=`it-${g[0]}-${i+1}`;return `<div class="it" id="r-${k}"><input type="checkbox" id="x-${k}" data-k="${k}" data-f="done"><label for="x-${k}">${esc(t)}</label>${own(k)}<input type="text" data-k="${k}" data-f="note" placeholder="Note / evidence" aria-label="Note"></div>`}).join('')}</div></details>`).join('');
@@ -469,7 +476,9 @@ function calc(){
   let od=0;
   DL.forEach(d=>{const st=S['dl-'+d[0]]?.status||'Not started',late=gone(d[2])&&st!=='Submitted';if(late)od++;const c=$('c-'+d[0]);c.className='dc s-'+st.replace(' ','.')+(late?' late':'');
     $('dd-'+d[0]).textContent=st==='Submitted'?`Submitted · due ${fmtw(d[2])}`:late?`Overdue · was due ${fmtw(d[2])}`:`Due ${fmtw(d[2])}, 09:00 · ${relD(d[2])}`;
-    const L=S['dl-'+d[0]]?.link||'',a=$('ln-'+d[0]);if(/^https:\/\//.test(L)){a.href=L;a.hidden=false}else a.hidden=true});
+    const se=document.querySelector(`select[data-k="dl-${d[0]}"][data-f="status"]`);if(se)se.dataset.st=st});
+  document.querySelectorAll('a[data-lk]').forEach(a=>{const[k,f]=a.dataset.lk.split('|'),L=S[k]?.[f]||'',ok=/^https:\/\//.test(L);
+    if(ok){a.href=L;a.classList.remove('off');a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.classList.add('off');a.setAttribute('aria-disabled','true')}});
   {const F=S.proj?.folder||'',a=$('pfa');if(/^https:\/\//.test(F)){a.href=F;a.hidden=false}else a.hidden=true}
   TK.forEach(t=>{if(!t.done&&t.due&&dd(t.due)<0)od++});$('k4').textContent=od;
   const nxt=MS.find(m=>m[3]==='s'?!gone(m[1]):dd(m[1])>=0)?.[0];
