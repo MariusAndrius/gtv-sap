@@ -49,7 +49,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--pr);flex:none;mar
   <div class="top"><span class="ey">ISM Executive MBA · EMBA'10 · Team 2</span><div class="thm" role="group" aria-label="Theme"><button type="button" data-th="">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div></div>
   <h1>GTV Group SAP</h1>
   <div id="sync">Connecting to shared data…</div>
-  <nav class="tabs" aria-label="Sheets"><a href="#overview">Overview</a><a href="#timeline">Timeline</a><a href="#deliverables">Deliverables</a><a href="#workstreams">Workstreams</a><a href="#datasheet">Datasheet</a><a href="#requirements">Requirements</a><a href="#tasks">Tasks</a><a href="#strategy">Strategy</a><a href="#team">Team</a></nav>
+  <nav class="tabs" aria-label="Sheets"><a href="#overview">Overview</a><a href="#timeline">Timeline</a><a href="#meetings">Meetings</a><a href="#deliverables">Deliverables</a><a href="#workstreams">Workstreams</a><a href="#datasheet">Datasheet</a><a href="#requirements">Requirements</a><a href="#tasks">Tasks</a><a href="#strategy">Strategy</a><a href="#team">Team</a></nav>
 </div></header>
 
 <section class="view" data-v="overview"><div class="w">
@@ -200,6 +200,31 @@ details.g summary h3{font-size:18px}details.g summary h3::before{content:"▸ ";
 .tk.on .tt{color:var(--mut);text-decoration:line-through}.tk small{display:block;font-size:13px;color:var(--mut)}.tk small.late{color:var(--car)}
 .tk button{min-height:40px;padding:4px 10px}
 </style>
+<style>
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-bottom:22px}
+.ag ol{margin:6px 0 0;padding-left:22px}.ag li{margin:4px 0}
+details.mt{border:1px solid var(--line);border-radius:8px;margin-bottom:12px;background:var(--bg)}
+details.mt>summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:44px}
+details.mt>summary::-webkit-details-marker{display:none}details.mt>summary b::before{content:"▸ ";color:var(--pr)}details.mt[open]>summary b::before{content:"▾ "}
+.mb{padding:0 18px 18px;display:grid;gap:14px}.mb h4{margin:0 0 4px;font-size:15px}.mb ul{margin:0;padding-left:20px}.mb li{margin:3px 0}
+.mb .ex{background:var(--card);border-radius:8px;padding:14px 16px;margin:0}
+.mtk{display:grid;grid-template-columns:minmax(0,1fr) 170px 90px;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}.mtk small{color:var(--mut)}
+.log{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:22px}
+.log li{margin:4px 0}.log small{color:var(--mut)}
+@media(max-width:600px){details.mt>summary{grid-template-columns:minmax(0,1fr)}.mtk{grid-template-columns:minmax(0,1fr) auto}.mtk small:last-child{grid-column:2}}
+</style>
+<section class="view" data-v="meetings"><div class="w">
+  <h2>Meetings</h2>
+  <p class="sub">Agenda for the next consultation, plus a summary of each past meeting: key points, decisions, risks and tasks. Transcripts stay in the team's SharePoint folder (8. Meetings).</p>
+  <div class="mg">
+    <div class="rc ag"><h3 id="agh">Next consultation agenda</h3><p class="gm" id="ags"></p><ol id="agl"></ol><p class="gm" style="margin-bottom:0">Questions come from the Timeline notes for that date.</p></div>
+    <div class="rc"><h3>Transcripts</h3><p class="gm">After a meeting, save the Teams transcript to SharePoint, folder 8. Meetings, and ask Claude to summarise it.</p>
+      <a class="btn" href="https://staffism.sharepoint.com/:f:/r/sites/SAP-GTVGroup/Bendrai%20naudojami%20dokumentai/Forms/AllItems.aspx?id=%2Fsites%2FSAP%2DGTVGroup%2FBendrai%20naudojami%20dokumentai%2FGeneral&amp;p=true&amp;share=cgqNMoHNrf3JSaXCfseQYCCkEgUBIzbC%2DOqRvbmBO%2D4PZLwV3g" target="_blank" rel="noopener">Open SharePoint folder</a></div>
+  </div>
+  <div id="mtl"></div>
+  <div class="log"><div class="rc"><h3>Decision log</h3><ul id="dlog"></ul></div><div class="rc"><h3>Risk log</h3><ul id="rlog"></ul></div></div>
+</div></section>
+
 <section class="view" data-v="tasks"><div class="w">
   <h2>Tasks</h2>
   <p class="sub">Ad-hoc actions, such as follow-ups from consultations or info requests to GTV Group.</p>
@@ -256,6 +281,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:13px;border-top:1px solid 
 const SB_URL='https://qjdfavsjsrapvavdgong.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFqZGZhdnNqc3JhcHZhdmRnb25nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNTM0MjIsImV4cCI6MjExMjcyOTQyMn0.9J5vDTDp4SRN-sbx7wu5pbEWcmJn52so7DxbCXl2x54';
 /* ================================================== */
+const MEET=/*MT*/[{"id": "2026-12-16-c1", "date": "2026-12-16", "time": "16:30–17:15", "type": "Consultation", "title": "SAP consultation 1 with the Advisor", "ms": "m1", "attendees": "Linas Dičpetris (Advisor), Rugilė Sabonytė (ISM), Tautvilas, Marius, Edgaras, Greta, Audrius, Martynas", "transcript": "8. Meetings / SAP counselling session 1 – Team 2 (GTV Group) Linas Dičpetris_2026-12-16.docx", "summary": "First consultation, focused on our questions and on the 4 Jan external analysis. The Advisor set a minimum of four summary slides (PESTEL, Five Forces, Four Futures, External Factor Evaluation matrix), with the detailed work shown in the Datasheet. He stressed that the SAP is an independent evaluation of GTV Group's strategy, not a new strategy: describe the current situation briefly and put the weight on our own reasoned judgement, including what works well. Confidentiality is manageable: only the evaluation commission will see the report. After the Advisor left, the team agreed to split the work on Friday 18 Dec, with Edgaras coordinating this stage.", "points": ["Confidentiality: the report is seen only by the commission (Linas, Audronė, Rugilė, likely Alfredas Chmieliauskas and one or two alumni). It is not published. Very confidential material can be left out of the report altogether.", "4 Jan minimum: one slide each for PESTEL, Five Forces, Four Futures and the External Factor Evaluation (EFE) matrix. More slides are allowed. The Datasheet must show the work behind the slides.", "Keep PESTEL at the strategic level and do not make it huge. Five Forces covers the ecosystem: competitors, suppliers, customers, substitutes, new entrants.", "EFE only for now (factors, weight, rating, weighted score; the top scores are the priorities). The IFE comes with the internal analysis.", "Format: use the ISM PPT template. Content matters more than design, but slides should be clean and professional. PESTEL and Five Forces templates are in the course materials.", "Page limits: the 20 pages apply to the Strategic Assessment section only. With the Executive Summary, Introduction and Recommendations, the whole report is about 30 pages.", "The SAP evaluates strategy rather than creating one: brief facts, then our judgement on quality, coherence, logic and links between elements. Name what works well too, not only what to improve.", "GTV Group has an approved five-year strategy to 2030. Tautvilas says some parts are already being changed. The team intends to focus on the weak spots.", "Do not start the internal analysis yet. It is discussed at consultation 2 on 5 Jan.", "Extra models are welcome if they add value (for example, a maturity model another team used).", "External sources means sources outside the company and the project: academic articles, market analyst reports, statistics offices, additional models. Act as an independent evaluator and do not take company statements at face value.", "References are required only in the final report, not at each stage. Source age: use judgement. Market data older than about 5 years is weak, while methods can be older.", "Interviews: top and middle managers are required. Client interviews are recommended but not required. External interviews are not required.", "Work stage by stage and do not run stages in parallel. Expect to revisit earlier stages, for example widening the competitor scope if the strategy points to new segments.", "Team split: there is no single best model. Members who do not build a part should still review it closely and take ownership.", "Four Futures: pick one or at most two key variables with the biggest strategic impact on the business environment, agree them with Tautvilas, and keep it simple.", "Questions between consultations can go to the Advisor by email.", "After the Advisor left, Tautvilas noted that GTV's strong analyst team may become less of an advantage as AI tools spread. The team saw this as a possible SWOT input."], "decisions": ["The 4 Jan submission is 4 summary slides (PESTEL, Five Forces, Four Futures, EFE) plus the details in Datasheet v1.", "Use the ISM PPT template.", "Edgaras coordinates the external analysis stage.", "Work for this stage is split at the team meeting on Friday 18 Dec.", "All working analysis goes into the shared Datasheet (Excel on SharePoint).", "Proposed team working sessions over the holidays: 28 and 29 Dec (to be confirmed)."], "risks": ["Holidays leave little time before 4 Jan, 09:00. Edgaras asked for a buffer rather than finishing on 3 Jan.", "The list of confidential data has not been received yet. Until Tautvilas sends it, it is unclear what can go into the report.", "Insider bias: the strategy is GTV's own and Tautvilas is on the team. The Advisor warned the team not to accept company statements at face value.", "Scope creep: an oversized PESTEL or competitor set. Keep to the strategic level.", "Transcript quality: the Lithuanian auto-transcription is poor in places, so some details may be inaccurate."], "tasks": [{"t": "Send the list of what GTV data can and cannot be used, plus the materials", "owner": "Tautvilas Šlėgus", "due": "2026-12-18"}, {"t": "Propose 1–2 key Four Futures variables from the company side", "owner": "Tautvilas Šlėgus", "due": "2026-12-18"}, {"t": "Prepare a work-split proposal for the external analysis (PESTEL, 5 Forces, Four Futures, EFE)", "owner": "Edgaras Kandrotas", "due": "2026-12-18"}, {"t": "Each member: choose the external-analysis part you want to take", "owner": "Unassigned", "due": "2026-12-18"}, {"t": "Confirm the holiday working sessions (28 and 29 Dec)", "owner": "Unassigned", "due": "2026-12-18"}, {"t": "Read SAP Checklist 1 and keep using it during the work", "owner": "Unassigned", "due": ""}]}]/*/MT*/;
 const DS=/*DS*/{"file": "Data_Sheet_SAP_EMBA10_Team2_GTV.xlsx", "saved": "2026-12-15 19:37", "read": "2026-12-15 21:11", "sheets": [{"s": "PESTEL", "g": "External", "d": 0, "t": 82, "n": null, "iss": [], "info": ""}, {"s": "Five Forces", "g": "External", "d": 0, "t": 33, "n": null, "iss": [], "info": ""}, {"s": "Four Futures", "g": "External", "d": 0, "t": 28, "n": null, "iss": [], "info": ""}, {"s": "Vision, mission, goals", "g": "Internal", "d": null, "t": null, "n": 0, "iss": [], "info": ""}, {"s": "Value proposition / customer", "g": "Internal", "d": null, "t": null, "n": 0, "iss": ["Illustrative template scores (G16:J20) still in place: remove them"], "info": ""}, {"s": "Value creation / delivery", "g": "Internal", "d": null, "t": null, "n": 0, "iss": [], "info": ""}, {"s": "Value capture", "g": "Internal", "d": null, "t": null, "n": 0, "iss": [], "info": ""}, {"s": "Financial health", "g": "Internal", "d": 0, "t": 105, "n": null, "iss": [], "info": ""}, {"s": "Business model assessment", "g": "Internal", "d": 0, "t": 84, "n": null, "iss": [], "info": ""}, {"s": "Digital, data, AI (detail)", "g": "Internal", "d": 0, "t": 84, "n": null, "iss": [], "info": ""}, {"s": "Digital maturity (5 dimensions)", "g": "Internal", "d": 0, "t": 25, "n": null, "iss": [], "info": ""}, {"s": "Interview findings", "g": "Interviews", "d": 0, "t": 5, "n": null, "iss": [], "info": ""}, {"s": "SWOT", "g": "Integration", "d": 0, "t": 84, "n": null, "iss": [], "info": ""}, {"s": "IFE / EFE", "g": "Integration", "d": 0, "t": 64, "n": null, "iss": [], "info": ""}, {"s": "Strategic summary (RAG)", "g": "Integration", "d": 0, "t": 70, "n": null, "iss": [], "info": ""}]}/*/DS*/;
 const MS=[
 ['m1','2026-12-16','16:30–17:15','c','Consultation 1. Read the Guidelines and bring at least five questions.'],
@@ -499,7 +525,7 @@ function patch(){document.querySelectorAll('[data-k]').forEach(el=>{if(el===docu
   if(el.type==='checkbox')el.checked=!!v;else if(el.tagName==='SELECT')el.value=v||el.options[0].value;else el.value=v??''});calc()}
 
 function renderTasks(){const L=[...TK].sort((a,b)=>(a.done-b.done)||((a.due||'9')>(b.due||'9')?1:-1));
-  $('tl').innerHTML=L.length?L.map(t=>{const n=t.due?dd(t.due):null,late=!t.done&&n!=null&&n<0;return `<div class="tk${t.done?' on':''}"><input type="checkbox" data-t="${esc(t.id)}" ${t.done?'checked':''} aria-label="Done"><div><span class="tt">${esc(t.title)}</span><small class="${late?'late':''}">${esc(t.owner||'Unassigned')}${t.due?' · due '+fmt(t.due)+' · '+rel(n):''}</small></div><button class="gh" data-td="${esc(t.id)}" type="button">Delete</button></div>`}).join(''):'<p class="gm">No tasks yet.</p>';calc()}
+  $('tl').innerHTML=L.length?L.map(t=>{const n=t.due?dd(t.due):null,late=!t.done&&n!=null&&n<0;return `<div class="tk${t.done?' on':''}"><input type="checkbox" data-t="${esc(t.id)}" ${t.done?'checked':''} aria-label="Done"><div><span class="tt">${esc(t.title)}</span><small class="${late?'late':''}">${esc(t.owner||'Unassigned')}${t.src?' · from '+esc(t.src):''}${t.due?' · due '+fmt(t.due)+' · '+rel(n):''}</small></div><button class="gh" data-td="${esc(t.id)}" type="button">Delete</button></div>`}).join(''):'<p class="gm">No tasks yet.</p>';calc();meetBtns()}
 const CAT={top:'Top management',mid:'Middle manager',emp:'Employee',cli:'Client'};
 function renderIv(){$('ivl').innerHTML=IV.length?[...IV].sort((a,b)=>(a.date||'9')>(b.date||'9')?1:-1).map(i=>`<div class="li"><input type="checkbox" data-iv="${esc(i.id)}" ${i.done?'checked':''} aria-label="Interview done"><div>${esc(i.role)}<small>${esc(CAT[i.cat]||'')}${i.date?' · '+fmt(i.date):''} · ${i.done?'done':'planned'}</small></div><button class="gh" data-ivd="${esc(i.id)}" type="button">Delete</button></div>`).join(''):'<p class="gm">No interviews logged yet.</p>';calc()}
 
@@ -539,7 +565,30 @@ function theme(t){const R=document.documentElement;if(t)R.dataset.theme=t;else d
   document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===(t||''))));draw()}
 document.querySelectorAll('[data-th]').forEach(b=>b.addEventListener('click',()=>theme(b.dataset.th)));
 theme(document.documentElement.dataset.theme||'');
-calc();renderTasks();renderIv();renderDS();
+const mtid=(m,i)=>'m'+m.id.replace(/[^a-z0-9]/gi,'')+'_'+i;
+function renderMeetings(){const L=[...MEET].sort((a,b)=>a.date<b.date?1:-1),li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('mtl').innerHTML=L.length?L.map(m=>`<details class="mt"${m===L[0]?' open':''}><summary><b>${fmt(m.date)}</b><span>${esc(m.title)}<br><small class="gm">${esc(m.attendees)}</small></span><span class="tag">${esc(m.type)}</span></summary>
+  <div class="mb"><p class="ex"><b>Executive summary.</b> ${esc(m.summary)}</p>
+  <div><h4>Decisions</h4><ul>${li(m.decisions)}</ul></div>
+  <div><h4>Tasks</h4>${m.tasks.map(t=>`<div class="mtk"><span>${esc(t.t)}</span><small>${esc(t.owner)}</small><small>${t.due?fmt(t.due):'no date'}</small></div>`).join('')}
+    <button type="button" data-mt="${esc(m.id)}" style="margin-top:10px">Add these tasks to Tasks</button></div>
+  <div><h4>Risks and open issues</h4><ul>${li(m.risks)}</ul></div>
+  <div><h4>Key points</h4><ul>${li(m.points)}</ul></div>
+  <p class="gm" style="margin:0">Transcript: ${esc(m.transcript)}</p></div></details>`).join(''):'<p class="gm">No meetings summarised yet.</p>';
+  $('dlog').innerHTML=L.flatMap(m=>m.decisions.map(d=>`<li>${esc(d)} <small>· ${fmt(m.date)}</small></li>`)).join('')||'<li class="gm">None yet.</li>';
+  $('rlog').innerHTML=L.flatMap(m=>m.risks.map(d=>`<li>${esc(d)} <small>· ${fmt(m.date)}</small></li>`)).join('')||'<li class="gm">None yet.</li>';
+  meetBtns()}
+function meetBtns(){document.querySelectorAll('[data-mt]').forEach(b=>{const m=MEET.find(x=>x.id===b.dataset.mt);if(!m)return;
+  const all=m.tasks.every((t,i)=>TK.some(k=>k.id===mtid(m,i)));b.textContent=all?'Tasks added':'Add these tasks to Tasks';b.disabled=all||!ready||!db})}
+function renderAgenda(){const nc=MS.find(m=>m[3]==='c'&&dd(m[1])>=0);if(!nc){$('agh').textContent='No consultations left';$('ags').textContent='';$('agl').innerHTML='';return}
+  $('agh').textContent=`Next consultation agenda, ${fmt(nc[1])}`;$('ags').textContent=`${nc[2]} · ${nc[4]}`;
+  const q=Object.values(NT).filter(n=>n.ms===nc[0]&&n.text).sort((a,b)=>(a.created||0)-(b.created||0));
+  $('agl').innerHTML=q.length?q.map(n=>`<li>${esc(n.text)}${n.owner?` <small class="gm">· ${esc(n.owner)}</small>`:''}</li>`).join(''):'<li class="gm">No questions yet. Add them in Timeline under this date.</li>'}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-mt]');if(!b||!db||!ready)return;const m=MEET.find(x=>x.id===b.dataset.mt);if(!m)return;
+  b.disabled=true;let n=0;for(const[i,t]of m.tasks.entries()){const id=mtid(m,i);if(TK.some(k=>k.id===id))continue;
+    try{await db.doc('tasks/'+id).set({title:t.t,owner:t.owner||'Unassigned',due:t.due||'',done:false,created:Date.now(),src:m.title});n++}catch(x){toast("Couldn't add tasks.");break}}
+  if(n)toast(n+' tasks added to Tasks');});
+calc();renderTasks();renderIv();renderDS();renderMeetings();
 const VIEWS=[...document.querySelectorAll('.view')].map(s=>s.dataset.v);
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
@@ -550,6 +599,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('.pr[data-g]');if
 
 /* timeline notes */
 let NT={},focusId=null;
+queueMicrotask(()=>renderAgenda());
 function renderNotes(){MS.forEach(m=>{const box=$('nl-'+m[0]),list=Object.values(NT).filter(n=>n.ms===m[0]).sort((a,b)=>(a.created||0)-(b.created||0));
   $('nc-'+m[0]).textContent=list.length?`· ${list.length} ${list.length===1?'note':'notes'}`:'';
   [...box.children].forEach(row=>{if(!NT[row.dataset.id])row.remove()});
@@ -557,7 +607,7 @@ function renderNotes(){MS.forEach(m=>{const box=$('nl-'+m[0]),list=Object.values
     if(!row){row=document.createElement('div');row.className='nt';row.dataset.id=n.id;
       row.innerHTML=`<textarea rows="1" data-nf="text" placeholder="Comment / question" aria-label="Comment or question"></textarea><select data-nf="owner" aria-label="Responsible">${FIRST.map((o,i)=>`<option value="${i?esc(o):''}">${esc(o)}</option>`).join('')}</select><button class="gh" type="button" data-nd="1" aria-label="Delete note">Delete</button>`;box.appendChild(row)}
     row.querySelectorAll('[data-nf]').forEach(el=>{if(el!==document.activeElement){el.value=n[el.dataset.nf]||'';if(el.tagName==='TEXTAREA')grow(el)}});
-    if(focusId===n.id){focusId=null;$('md-'+m[0]).open=true;row.querySelector('textarea').focus()}})})}
+    if(focusId===n.id){focusId=null;$('md-'+m[0]).open=true;row.querySelector('textarea').focus()}})});renderAgenda()}
 const grow=el=>{el.style.height='auto';el.style.height=el.scrollHeight+2+'px'};
 document.addEventListener('input',e=>{if(e.target.matches('.nt textarea'))grow(e.target)});
 new ResizeObserver(()=>document.querySelectorAll('.nt textarea').forEach(grow)).observe($('msl'));
@@ -592,7 +642,7 @@ function mkdb(c){const subs={};
       return{set:d=>c.put(path,coll,d).then(after),delete:()=>c.del(path).then(after)}}}}
 async function tryPass(p){const c=client(p);return (await c.has('meta/ok'))?c:null}
 function start(c){db=mkdb(c);$('gate').hidden=true;
-  const up=()=>{if(!ready){ready=true;lock(false);sync.textContent='Live: changes save for the whole team (refreshes every few seconds).'}};
+  const up=()=>{if(!ready){ready=true;lock(false);meetBtns();sync.textContent='Live: changes save for the whole team (refreshes every few seconds).'}};
   const err=e=>{sync.textContent="Couldn't reach shared data ("+(e&&e.message||'error')+"). Changes won't save right now."};
   db.collection('state').onSnapshot(s=>{s.docs.forEach(d=>{S[d.id]=d.data()});up();patch()},err);
   db.collection('tasks').onSnapshot(s=>{TK=s.docs.map(d=>({id:d.id,...d.data()}));renderTasks()},err);
