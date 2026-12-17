@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAP · GTV Group</title>
 <meta name="robots" content="noindex"><meta name="x" content="Shared project dashboard for an Executive MBA Strategic Assessment Paper team. Team members tick checklist items, assign owners, track deliverables, interviews, tasks and milestones up to the final defense, and record traffic-light assessments. Blue header band with a project timeline strip, progress bars and collapsible checklists, like a project tracker or PMO board.">
-<script>try{const t=localStorage.getItem("sap-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>{const d=new Date(),m=d.getMonth(),n=d.getDate();if(m===11||(m===0&&n<=10))document.documentElement.classList.add("xmas")}try{const t=localStorage.getItem("sap-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mut:light-dark(#5b6170,#9aa1b0);--line:light-dark(#e2e5ea,#262b34);--card:light-dark(#f4f6f9,#161a21);--pr:light-dark(#0b4f8a,#6aa8ea);--band:light-dark(#0b4f8a,#0a2a49);--car:light-dark(#c1121f,#ff5d66);--ok:light-dark(#1a7f37,#4cc26f);--warn:light-dark(#b58300,#e5b53a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -24,7 +24,22 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--pr);flex:none;mar
 <body>
 
 <style>
-.band{background:var(--band);color:#fff;padding:24px 0 0;position:sticky;top:0;z-index:5}
+.band{background:var(--band);color:#fff;padding:24px 0 0;position:sticky;top:0;z-index:5;overflow:hidden}
+.band>.w{position:relative}
+.xmas .band{background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 60%),var(--band);padding-top:30px}
+.lights,.snow,.sprig{display:none}
+.xmas .lights{display:block;position:absolute;left:0;right:0;top:0;height:22px;pointer-events:none;
+ background:linear-gradient(transparent 5px,rgba(255,255,255,.35) 5px,rgba(255,255,255,.35) 6px,transparent 6px),
+ radial-gradient(circle at 12px 13px,#ff5d66 4px,transparent 5px) 0 0/96px 22px repeat-x,
+ radial-gradient(circle at 36px 15px,#ffd166 4px,transparent 5px) 0 0/96px 22px repeat-x,
+ radial-gradient(circle at 60px 13px,#4cc26f 4px,transparent 5px) 0 0/96px 22px repeat-x,
+ radial-gradient(circle at 84px 15px,#bfe0ff 4px,transparent 5px) 0 0/96px 22px repeat-x;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{from{filter:brightness(1) drop-shadow(0 0 2px rgba(255,255,255,.3))}to{filter:brightness(1.35) drop-shadow(0 0 5px rgba(255,220,150,.7))}}
+.xmas .snow{display:block;position:absolute;inset:0;pointer-events:none;opacity:.55;
+ background-image:radial-gradient(1.6px 1.6px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 90px 80px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 150px 140px,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 230px 50px,#fff 50%,transparent 51%),radial-gradient(1.8px 1.8px at 300px 110px,#fff 50%,transparent 51%);
+ background-size:320px 180px;animation:snow 14s linear infinite}
+@keyframes snow{from{background-position:0 -180px}to{background-position:40px 180px}}
+.xmas .sprig{display:inline-block;width:30px;height:30px;vertical-align:-3px;margin-left:10px}
 .band h1{font-size:clamp(32px,5.5vw,48px);line-height:1.05;margin:4px 0 6px;letter-spacing:-.01em}
 .band .ey{font-size:13px;color:#cfe0f3}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -45,9 +60,9 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--pr);flex:none;mar
 .pr small{color:var(--mut);font-size:13px;display:block}.pr b{text-align:end;font-size:14px}.pr .late{color:var(--car)}
 @media(max-width:600px){.pr{grid-template-columns:minmax(0,1fr) 50px}.pr .bar{grid-column:1/-1;grid-row:2}}
 </style>
-<header class="band"><div class="w">
+<header class="band"><div class="snow" aria-hidden="true"></div><div class="lights" aria-hidden="true"></div><div class="w">
   <div class="top"><span class="ey">ISM Executive MBA · EMBA'10 · Team 2</span><div class="thm" role="group" aria-label="Theme"><button type="button" data-th="">Auto</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div></div>
-  <h1>GTV Group SAP</h1>
+  <h1>GTV Group SAP<svg class="sprig" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22c6-2 12-7 15-15" stroke="#4cc26f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M9 20l-3-5M12 18l-1-6M15 15l1-6M12 18l5 1M15 15l5 0M9 20l5 2" stroke="#4cc26f" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="23" r="3.2" fill="#ff5d66"/><circle cx="26.5" cy="20" r="2.8" fill="#ff5d66"/><circle cx="20" cy="27.5" r="2.4" fill="#e23c48"/></svg></h1>
   <div id="sync">Connecting to shared data…</div>
   <nav class="tabs" aria-label="Sheets"><a href="#overview">Overview</a><a href="#timeline">Timeline</a><a href="#meetings">Meetings</a><a href="#deliverables">Deliverables</a><a href="#workstreams">Workstreams</a><a href="#datasheet">Datasheet</a><a href="#requirements">Requirements</a><a href="#tasks">Tasks</a><a href="#strategy">Strategy</a><a href="#team">Team</a></nav>
 </div></header>
@@ -196,7 +211,10 @@ details.g summary h3{font-size:18px}details.g summary h3::before{content:"▸ ";
 <style>
 #tf{display:grid;grid-template-columns:minmax(0,1fr) 180px 170px auto;gap:8px;margin-bottom:12px}
 @media(max-width:700px){#tf{grid-template-columns:1fr 1fr}#tf>*:first-child{grid-column:1/-1}}
-.tk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tk{display:grid;grid-template-columns:auto minmax(0,1fr) 140px 150px auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tk select,.tk input[type=date],.tk input.tte{min-height:40px;font-size:15px;padding:6px 8px}.tk .ta{display:flex;gap:4px}
+.tfl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 8px}.tfl select{width:auto;min-width:160px}.tfl label{font-weight:600}
+@media(max-width:760px){.tk{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}.tk .tkm{grid-column:2/-1}.tk select{grid-column:2}.tk input[type=date]{grid-column:3}.tk .ta{grid-column:2/-1}}
 .tk.on .tt{color:var(--mut);text-decoration:line-through}.tk small{display:block;font-size:13px;color:var(--mut)}.tk small.late{color:var(--car)}
 .tk button{min-height:40px;padding:4px 10px}
 </style>
@@ -230,6 +248,7 @@ details.mt>summary::-webkit-details-marker{display:none}details.mt>summary b::be
   <p class="sub">Ad-hoc actions, such as follow-ups from consultations or info requests to GTV Group.</p>
   <form id="tf"><input type="text" id="tt" placeholder="New task" required aria-label="Task">
     <select id="to" aria-label="Owner"></select><input type="date" id="td" aria-label="Due date"><button>Add task</button></form>
+  <div class="tfl"><label for="tfo">Responsible</label><select id="tfo" aria-label="Filter by responsible"></select><span class="gm" id="tcn"></span></div>
   <div id="tl"><p class="gm">No tasks yet.</p></div>
 </div></section>
 
@@ -471,7 +490,12 @@ $('ffl').innerHTML=FF.map(f=>`<div class="sc"><span>${f[1]}</span>${sel('ff-'+f[
 $('iel').innerHTML=[['ife','IFE total'],['efe','EFE total']].map(f=>`<div class="sc"><span>${f[1]}<small>1–4 scale · 2,5 = average</small></span><input type="number" min="1" max="4" step="0.01" data-k="req-${f[0]}" data-f="v" aria-label="${f[1]}"></div>`).join('');
 $('mtl').innerHTML=MT.map(m=>`<div class="sc"><span>${m[1]}</span>${sel('mt-'+m[0],'v',['Not assessed','1','2','3','4','5'],m[1])}</div>`).join('');
 $('tml').innerHTML=TEAM.map(t=>`<div class="mc"><h3>${esc(t[1])}</h3><small>${t[2]?'Organisation representative · GTV Group':'Team member'}</small><small id="ld-${t[0]}">Load: 0</small><input type="text" data-k="tm-${t[0]}" data-f="areas" placeholder="Areas of responsibility" aria-label="Areas for ${esc(t[1])}"></div>`).join('');
-$('to').innerHTML=OWN.map(o=>`<option>${esc(o)}</option>`).join('');
+const fn=o=>o&&o!=='Unassigned'?o.split(' ')[0]:'Unassigned';
+const ownOpts=s=>OWN.map(o=>`<option value="${esc(o)}"${o===s?' selected':''}>${esc(fn(o))}</option>`).join('');
+$('to').innerHTML=ownOpts('Unassigned');
+let tFilter='all';try{tFilter=localStorage.getItem('sap-tfilter')||'all'}catch(e){}
+$('tfo').innerHTML='<option value="all">Everyone</option>'+ownOpts('');$('tfo').value=OWN.includes(tFilter)?tFilter:'all';
+$('tfo').addEventListener('change',()=>{tFilter=$('tfo').value;try{localStorage.setItem('sap-tfilter',tFilter)}catch(e){}renderTasks()});
 
 const ctrls=()=>document.querySelectorAll('[data-k],[data-add],#ivf *,#tf *');
 const lock=on=>ctrls().forEach(el=>{if(/INPUT|SELECT|BUTTON/.test(el.tagName))el.disabled=on});
@@ -524,8 +548,22 @@ function calc(){
 function patch(){document.querySelectorAll('[data-k]').forEach(el=>{if(el===document.activeElement)return;const v=S[el.dataset.k]?.[el.dataset.f];
   if(el.type==='checkbox')el.checked=!!v;else if(el.tagName==='SELECT')el.value=v||el.options[0].value;else el.value=v??''});calc()}
 
-function renderTasks(){const L=[...TK].sort((a,b)=>(a.done-b.done)||((a.due||'9')>(b.due||'9')?1:-1));
-  $('tl').innerHTML=L.length?L.map(t=>{const n=t.due?dd(t.due):null,late=!t.done&&n!=null&&n<0;return `<div class="tk${t.done?' on':''}"><input type="checkbox" data-t="${esc(t.id)}" ${t.done?'checked':''} aria-label="Done"><div><span class="tt">${esc(t.title)}</span><small class="${late?'late':''}">${esc(t.owner||'Unassigned')}${t.src?' · from '+esc(t.src):''}${t.due?' · due '+fmt(t.due)+' · '+rel(n):''}</small></div><button class="gh" data-td="${esc(t.id)}" type="button">Delete</button></div>`}).join(''):'<p class="gm">No tasks yet.</p>';calc();meetBtns()}
+let tPend=false;
+function renderTasks(){const ae=document.activeElement,box=$('tl');
+  if(box.contains(ae)&&(ae.tagName==='SELECT'||ae.classList.contains('tte')||ae.type==='date')){tPend=true;return}tPend=false;
+  const L=[...TK].sort((a,b)=>(a.done-b.done)||((a.due||'9')>(b.due||'9')?1:-1)),F=L.filter(t=>tFilter==='all'||(t.owner||'Unassigned')===tFilter);
+  $('tcn').textContent=tFilter==='all'?`${L.filter(t=>!t.done).length} open of ${L.length}`:`${F.filter(t=>!t.done).length} open of ${F.length} for ${fn(tFilter)}`;
+  box.innerHTML=F.length?F.map(t=>{const n=t.due?dd(t.due):null,late=!t.done&&n!=null&&n<0,sub=[t.src?'From '+esc(t.src):'',late?'<span class="late">Overdue</span>':(!t.done&&n!=null&&n<=3?esc(rel(n)):'')].filter(Boolean).join(' · ');
+    return `<div class="tk${t.done?' on':''}" data-id="${esc(t.id)}"><input type="checkbox" data-t="${esc(t.id)}" ${t.done?'checked':''} aria-label="Done"><div class="tkm"><span class="tt">${esc(t.title)}</span>${sub?`<small>${sub}</small>`:''}</div>
+    <select data-tf="owner" aria-label="Responsible">${ownOpts(OWN.includes(t.owner)?t.owner:'Unassigned')}</select><input type="date" data-tf="due" value="${esc(t.due||'')}" aria-label="Due date">
+    <span class="ta"><button class="gh" data-te type="button">Edit</button><button class="gh" data-td="${esc(t.id)}" type="button">Delete</button></span></div>`}).join(''):`<p class="gm">${L.length?'No tasks for this person.':'No tasks yet.'}</p>`;calc();meetBtns()}
+function saveTask(id,p){const t=TK.find(x=>x.id===id);if(!t||!db)return;Object.assign(t,p);const{id:_,...d}=t;db.doc('tasks/'+id).set(d).catch(()=>toast("Couldn't save."))}
+$('tl').addEventListener('focusout',()=>setTimeout(()=>{if(tPend)renderTasks()},0));
+$('tl').addEventListener('change',e=>{const el=e.target;if(!el.dataset.tf)return;saveTask(el.closest('.tk').dataset.id,{[el.dataset.tf]:el.value})});
+$('tl').addEventListener('click',e=>{const b=e.target.closest('[data-te]');if(!b||!db||!ready)return;const row=b.closest('.tk'),sp=row.querySelector('.tt'),t=TK.find(x=>x.id===row.dataset.id);if(!t||!sp)return;
+  const inp=document.createElement('input');inp.type='text';inp.className='tte';inp.value=t.title;inp.setAttribute('aria-label','Task title');sp.replaceWith(inp);inp.focus();b.textContent='Save';
+  let done=false;const fin=save=>{if(done)return;done=true;const v=inp.value.trim();if(save&&v&&v!==t.title)saveTask(t.id,{title:v});tPend=true;setTimeout(renderTasks,0)};
+  inp.addEventListener('keydown',k=>{if(k.key==='Enter'){k.preventDefault();fin(true)}else if(k.key==='Escape')fin(false)});inp.addEventListener('blur',()=>fin(true))});
 const CAT={top:'Top management',mid:'Middle manager',emp:'Employee',cli:'Client'};
 function renderIv(){$('ivl').innerHTML=IV.length?[...IV].sort((a,b)=>(a.date||'9')>(b.date||'9')?1:-1).map(i=>`<div class="li"><input type="checkbox" data-iv="${esc(i.id)}" ${i.done?'checked':''} aria-label="Interview done"><div>${esc(i.role)}<small>${esc(CAT[i.cat]||'')}${i.date?' · '+fmt(i.date):''} · ${i.done?'done':'planned'}</small></div><button class="gh" data-ivd="${esc(i.id)}" type="button">Delete</button></div>`).join(''):'<p class="gm">No interviews logged yet.</p>';calc()}
 
